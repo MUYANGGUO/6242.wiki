@@ -2,6 +2,8 @@
 
 ### Data Cleaning / Filtering <Date Oct. 20th 2019 - Oct. 27th 2019> ###
 * Uber Movements (traffic time)
+1. [Toolkit](https://www.npmjs.com/package/movement-data-toolkit)
+2. Raw Data
 * Yelp Data (SF filtered all json)
 * Zillow (API?)
 * SFPD (csv, json, 2018 - now)

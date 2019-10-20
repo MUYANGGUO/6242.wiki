@@ -1,5 +1,11 @@
 # Progress Tracking Page #
 
+### Code Collaboration ###
+
+> fork this repo to your own github repo, pull the latest update, and clone it in your local.For your own repo, submit the filtered dataset only, keep the original dataset in your local, use .gitignore file to untrack the git history of the large files. Feel free to edit the .gitignore file. 
+
+> When you finish the code, please create pull request and let us know, so we can merge your branch to the head node, and everyone is on the same page. 
+
 ### Data Cleaning / Filtering <Date Oct. 20th 2019 - Oct. 27th 2019> ###
 
 * Uber Movements (traffic time)

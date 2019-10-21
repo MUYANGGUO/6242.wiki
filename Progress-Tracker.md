@@ -18,9 +18,9 @@ Uber Movements Data, need to have:
 
 > **Map segmentation method** (open street map/ or google map? currently the data set is compatible with OSM nodes)
 
--- **Xiaoxun** please work on it. You need to go through the OSM and figure out how to use get the OSM working with SF, and our Uber data, and it should be working with our other dataset geoJSON. Refer to the toolkit link and find the relationship between OSM nodes and Uber Movements segmentation IDs. And try to use geoJSON format for collecting info. 
+-- **Xiaoxun** please work on it. You need to go through the OSM and figure out how to use and get the OSM working with SF, and our Uber data, and it should be working with our other dataset geoJSON. Refer to the toolkit link and find the relationship between OSM nodes and Uber Movements segmentation IDs. And try to use geoJSON format for collecting info. [Best if you could provide a solution to map the SF city and project the movement data to it]
 
-> **Data Sampling** (Sampling frequency? Daily hours? 2018 - now historical data, need to have a reliable reference filtered dataset, AKA given A-B locations, 1. valid info to predict traffic time exits. 2. valid info to show the within in radius area traffic condition (Monday to Sunday)
+> **Data Sampling** (Sampling frequency? Daily hours? 2018 - now historical data, need to have a reliable reference filtered dataset, AKA given A-B locations, 1. valid info to predict traffic time exists. 2. valid info to show the within in radius area traffic condition (Monday to Sunday)
 
 -- **Xingjian** and **Rui Jia** please work on this topic in pair. You need to think about how to extract the speed data, and use which attribute to represent the subregions, and format the data in geoJSON. 
 

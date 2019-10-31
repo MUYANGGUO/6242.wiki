@@ -1,4 +1,4 @@
-# Web APP Development Log
+This page is created for documenting the useful links/notes/learnings during the development phase. 
 
 ## Initialize a firebase project
 

@@ -1,0 +1,33 @@
+# Web APP Development Log
+
+## Initialize a firebase project
+
+[Set Up Guide](https://firebase.google.com/docs/web/setup)
+
+## Install firebase CLI
+
+[Installation Guide](https://firebase.google.com/docs/cli)
+
+After installation ,to use:
+
+cd to the root directory of the javascript project
+
+`$ firebase login`
+
+This will prop a browser window to authenticate you.
+
+After logging in  
+
+`$ firebase serve --only hosting`
+
+This will open a local host, and will give you the link to start local development for the web
+
+To deploy the web to firebase,
+
+`$ firebase deploy`
+
+Note that if the `firebase.json` is not in the folder, you will need to `$ firebase init` to initialize the project, and follow the guides showing above to finish the steps. 
+
+
+
+

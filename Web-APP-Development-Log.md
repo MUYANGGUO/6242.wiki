@@ -6,7 +6,11 @@ This page is created for documenting the useful links/notes/learnings during the
 
 ## Install firebase CLI
 
-[Installation Guide](https://firebase.google.com/docs/cli)
+I recommend use `npm` to install the firebase CLI, it is very easy with one single line. 
+
+`$ npm install -g firebase-tools`
+
+Detailed installation guide can be found here: [Installation Guide](https://firebase.google.com/docs/cli)
 
 After installation ,to use:
 

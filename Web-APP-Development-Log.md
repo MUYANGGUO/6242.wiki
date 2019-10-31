@@ -22,7 +22,9 @@ This will prop a browser window to authenticate you.
 
 After logging in  
 
-`$ firebase serve --only hosting`
+`$ firebase serve --only hosting` 
+
+**note that only authorized user can use this feature. To open the local host with firebase, your account needs to be added as a type of administrator role to the project.**
 
 This will open a local host, and will give you the link to start local development for the web
 

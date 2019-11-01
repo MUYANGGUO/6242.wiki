@@ -15,4 +15,11 @@ Ex:
 
 `https://raw.githubusercontent.com/muyangguo/6242/master/Zillow-DataClean/zillow-neighborhoods.geojson`
 
+### Securely store the tokens in .env
+
+It is extremely important to secure the tokens not exposing to the public.
+
+[deck.gl mapbox token usage guide](https://deck.gl/#/documentation/getting-started/using-with-base-map?section=using-deck-gl-with-mapbox-gl-js)
+
+[env plugin setup guide](https://webpack.js.org/plugins/environment-plugin/)
 

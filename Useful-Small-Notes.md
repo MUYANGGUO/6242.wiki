@@ -1,11 +1,11 @@
-### For Team Contribution: 
+### :arrow_right: For Team Contribution: 
 
 Steps to pull the latest repo from master node:
 
 [Guide](https://blog.csdn.net/qq1332479771/article/details/56087333)
 
 
-### Use Github raw content direct link:
+### :arrow_right: Use Github raw content direct link:
 
 Direct Raw Link Format:
 
@@ -15,7 +15,7 @@ Ex:
 
 `https://raw.githubusercontent.com/muyangguo/6242/master/Zillow-DataClean/zillow-neighborhoods.geojson`
 
-### Securely store the tokens in .env
+### :arrow_right: Securely store the tokens in .env
 
 It is extremely important to secure the tokens not exposing to the public.
 
@@ -23,13 +23,13 @@ It is extremely important to secure the tokens not exposing to the public.
 
 [env plugin setup guide](https://webpack.js.org/plugins/environment-plugin/)
 
-### A very easy to use customized alert pacakge, SweetAlert2
+### :arrow_right: A very easy to use customized alert pacakge, SweetAlert2
 
 The project used this package to match the aesthetic style of the web page. It is highly customizable and responsive. 
 
 [SweetAlert2](https://sweetalert2.github.io/)
 
-### Need to integrate geoquery with firebase 
+### :arrow_right::heavy_exclamation_mark: Need to integrate geoquery with firebase 
 
 Seems like the firebase has new features allowing geoquery **within circle** this does not satisfy the project needs though:
 
@@ -50,7 +50,7 @@ database. The function can only be called once when **update button** is clicked
 
 [some stack overflow solutions](https://stackoverflow.com/questions/22521982/check-if-point-inside-a-polygon)
 
-### Mixed content error encountered and solved:
+### :arrow_right: Mixed content error encountered and solved:
 
 Basically this error is due to the mixed type of protocols HTTPS and HTTP, to avoid this, when adding the library, 
 avoid the `https:` or `http:`, simply use the `//`, and let protocols automatically be set.  
@@ -60,4 +60,3 @@ avoid the `https:` or `http:`, simply use the `//`, and let protocols automatica
 `</head>`
 
 This line caused error, after dropping the `https:` it worked. 👍 
-

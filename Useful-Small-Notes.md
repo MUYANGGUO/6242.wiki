@@ -28,3 +28,24 @@ It is extremely important to secure the tokens not exposing to the public.
 The project used this package to match the aesthetic style of the web page. It is highly customizable and responsive. 
 
 [SweetAlert2](https://sweetalert2.github.io/)
+
+### Need to integrate geoquery with firebase 
+
+Seems like the firebase has new features allowing geoquery **within circle** this does not satisfy the project needs though:
+
+[Natively only supporting the within circle query](https://medium.com/google-cloud/firebase-is-cool-geofire-is-just-awesome-b7f2be5e0f0f)
+
+Other approach should be using pure javascript to write a **withinpolygon** funciton:
+
+My tentative approach is:
+
+- Fetch the Geojson with jquery using the url from github raw content direct url
+
+- Get all the polygons, write a pure JS function to flag if the user location point is within the polygon. 
+
+- If within the polygon, add the respective neighborhood id to the user profile, and upload to the user profile 
+database. The function can only be called once when **update button** is clicked with fields filled by user. 
+
+- So we could map the user to the regions, and later when querying the match, we could just query the region id attribute of the user.
+
+[some stack overflow solutions](https://stackoverflow.com/questions/22521982/check-if-point-inside-a-polygon)

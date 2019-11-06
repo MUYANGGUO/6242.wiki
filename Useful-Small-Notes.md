@@ -15,6 +15,16 @@ Ex:
 
 `https://raw.githubusercontent.com/muyangguo/6242/master/Zillow-DataClean/zillow-neighborhoods.geojson`
 
+```
+var rawbase = 'https://raw.githubusercontent.com/';
+var jsonloc = 'muyangguo/6242/master/Zillow-DataClean/zillow-neighborhoods.geojson';
+
+$.getJSON(rawbase + jsonloc, function( data ) {
+   console.log(data);
+  //do what you want with data
+});
+```
+
 ### :arrow_right: Securely store the tokens in .env
 
 It is extremely important to secure the tokens not exposing to the public.
@@ -54,9 +64,9 @@ database. The function can only be called once when **update button** is clicked
 
 Basically this error is due to the mixed type of protocols HTTPS and HTTP, to avoid this, when adding the library, 
 avoid the `https:` or `http:`, simply use the `//`, and let protocols automatically be set.  
-
-`<head>`
-`<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>`
-`</head>`
-
+```
+<head>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+</head>
+```
 This line caused error, after dropping the `https:` it worked. 👍 

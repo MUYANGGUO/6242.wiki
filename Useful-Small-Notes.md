@@ -79,3 +79,7 @@ avoid the `https:` or `http:`, simply use the `//`, and let protocols automatica
 </head>
 ```
 This line caused error, after dropping the `https:` it worked. 👍 
+
+### :arrow_right::heavy_exclamation_mark: Need to upload the user profile images to firebase storage
+
+[some stack overflow solutions](https://stackoverflow.com/questions/41214447/firebase-user-uploads-and-profile-pictures)

@@ -49,3 +49,15 @@ database. The function can only be called once when **update button** is clicked
 - So we could map the user to the regions, and later when querying the match, we could just query the region id attribute of the user.
 
 [some stack overflow solutions](https://stackoverflow.com/questions/22521982/check-if-point-inside-a-polygon)
+
+### Mixed content error encountered and solved:
+
+Basically this error is due to the mixed type of protocols HTTPS and HTTP, to avoid this, when adding the library, 
+avoid the `https:` or `http:`, simply use the `//`, and let protocols automatically be set.  
+
+`<head>`
+`<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>`
+`</head>`
+
+This line caused error, after dropping the `https:` it worked. 👍 
+

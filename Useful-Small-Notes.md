@@ -4,6 +4,13 @@ Steps to pull the latest repo from master node:
 
 [Guide](https://blog.csdn.net/qq1332479771/article/details/56087333)
 
+If you want to override your local change, while pulling the latest repo from the origin node,
+
+you can simply do:
+
+`git reset --hard`
+
+`git pull`
 
 ### :arrow_right: Use Github raw content direct link:
 

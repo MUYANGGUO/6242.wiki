@@ -23,3 +23,8 @@ It is extremely important to secure the tokens not exposing to the public.
 
 [env plugin setup guide](https://webpack.js.org/plugins/environment-plugin/)
 
+### A very easy to use customized alert pacakge, SweetAlert2
+
+The project used this package to match the aesthetic style of the web page. It is highly customizable and responsive. 
+
+[SweetAlert2](https://sweetalert2.github.io/)

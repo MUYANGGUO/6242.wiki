@@ -39,6 +39,15 @@ The project used this package to match the aesthetic style of the web page. It i
 
 [SweetAlert2](https://sweetalert2.github.io/)
 
+One thing to notice is that SweetAlert2 makes easier to simply override the content style, just by adding an override to the `main.css` file. Ex:
+
+```
+/* alert text CSS */
+.swal2-content{
+  color:white !important;
+}
+```
+
 ### :arrow_right::heavy_exclamation_mark: Need to integrate geoquery with firebase 
 
 Seems like the firebase has new features allowing geoquery **within circle** this does not satisfy the project needs though:

@@ -55,6 +55,73 @@ One thing to notice is that SweetAlert2 makes easier to simply override the cont
 }
 ```
 
+### :arrow_right: Check all the user profile inputs fields are filled without using php "submit" to avoid redirecting and combine with the SweetAlert2 plugin.
+
+When designing the form with the submit button, instead using `type="submit"` use regular `type="button"` to avoid upon "submit" button pressed, the php redirecting. We do not need php to communicate the data, instead in the following updateUserProfile Function, we just need to get the input values and update to the firestore database. 
+
+
+```
+<button id="updatebutton" type="button" class="btn"  onclick="updateUserProfile()"><b>UPDATE !</b></button>
+```
+
+Function that I used to update UserProfile
+```
+function updateUserProfile() {
+
+  //check all inputs are filled, this will exclude the message box input field if message box is also opened.
+  //If at least one field is empty, the empty flag will become true, the "need to fill in all inputs" alert will 
+  //be fired
+
+  var empty = false;
+  $('input[type="text"]').each(function(){
+    //check all the input text field except the message box text field
+    if($(this).val() =="" && (this.id != "message")){
+        // $(this).addClass("alert-field");
+        empty =true;
+        return true;
+      }
+  });
+  // if empty is false, then fire complete alert
+  if(empty != true){
+    console.log('all fields checked');
+    var user = firebase.auth().currentUser;
+    var username, useremail, userphotoUrl, useruid;
+    
+    if (user != null) {
+      username = user.displayName;
+      useremail = user.email;
+      userphotoUrl = user.photoURL;
+      useruid = user.uid;  // The user's ID, unique to the Firebase project.
+    }
+    
+    var userprofilename = $("#form-user-name").val();
+    var usergender = $("#radiodivgender input[type='radio']:checked").val();
+    var useridentity = $("#radiodividentity input[type='radio']:checked").val();
+    var userlocation = $("#location-input-field").val();
+    db.collection("users").doc(useruid).set({
+      name: userprofilename,
+      gender:usergender,
+      id: useruid,
+      type: useridentity,
+      location: userlocation,
+      email:useremail,
+    })
+    .then(function() {
+        console.log("Document successfully written!");
+    })
+    .catch(function(error) {
+        console.error("Error writing document: ", error);
+        Swal.fire({
+          position: 'top',
+          icon:'error',
+          background: `rgb(0,0,0,9)`,
+          text: 'Server Error',
+          confirmButtonColor: `rgb(0,0,0)`,
+        })
+    });
+```
+
+
 ### :arrow_right::heavy_exclamation_mark: Need to integrate geoquery with firebase 
 
 Seems like the firebase has new features allowing geoquery **within circle** this does not satisfy the project needs though:
@@ -90,3 +157,4 @@ This line caused error, after dropping the `https:` it worked. 👍
 ### :arrow_right::heavy_exclamation_mark: Need to upload the user profile images to firebase storage
 
 [some stack overflow solutions](https://stackoverflow.com/questions/41214447/firebase-user-uploads-and-profile-pictures)
+

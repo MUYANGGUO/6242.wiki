@@ -70,8 +70,7 @@ Function that I used to update UserProfile
 function updateUserProfile() {
 
   //check all inputs are filled, this will exclude the message box input field if message box is also opened.
-  //If at least one field is empty, the empty flag will become true, the "need to fill in all inputs" alert will 
-  //be fired
+  //If at least one field is empty, the empty flag will become true, the "need to fill in all inputs" alert will be fired.
 
   var empty = false;
   $('input[type="text"]').each(function(){

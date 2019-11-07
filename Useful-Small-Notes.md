@@ -54,8 +54,9 @@ One thing to notice is that SweetAlert2 makes easier to simply override the cont
   color:white !important;
 }
 ```
+The implementation can be viewed in the next section's code snippet. ⬇️ 
 
-### :arrow_right: Check all the user profile inputs fields are filled without using php "submit" to avoid redirecting and combine with the SweetAlert2 plugin.
+### :arrow_right: Check all the user profile inputs fields are filled without using php "submit" to avoid redirecting and use the SweetAlert2 plugin to fire alerts.
 
 When designing the form with the submit button, instead using `type="submit"` use regular `type="button"` to avoid upon "submit" button pressed, the php redirecting. We do not need php to communicate the data, instead in the following updateUserProfile Function, we just need to get the input values and update to the firestore database. 
 

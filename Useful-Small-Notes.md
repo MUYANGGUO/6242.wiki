@@ -1,10 +1,10 @@
-> Please use the following style and formats to update the useful notes in order to document the learnings and matters needs extra attentions and share them among the team.
+**Please use the following style and formats to update the useful notes in order to document the learnings and matters needs extra attentions and share them among the team.**
 
 Contain the following emoji to in the title line for each note when editing this page.
 
-> :arrow_right: : new notes
+ 1. :arrow_right: : new notes
 
-> :heavy_exclamation_mark: : alert of problem needs to be solved
+ 1. :heavy_exclamation_mark: : alert of problem needs to be solved
 
 
 ### :arrow_right: For Team Contribution: 

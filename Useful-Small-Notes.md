@@ -41,11 +41,15 @@ $.getJSON(rawbase + jsonloc, function( data ) {
 });
 ```
 
-### :arrow_right: Securely store the tokens in .env
+### :arrow_right::heavy_exclamation_mark: Securely use the third party API
 
-It is extremely important to secure the tokens not exposing to the public.
+It is extremely important to secure the tokens not exposing to the public. However, I did not find some good practice that can easily ensure the security...
+
+Without the REACT framework, we can only rely on Firebase and MAPBOX, the practice will be setting limits of the api token expose, by storing it in firebase database and allow authorized users to get. And restrain the URL when making MAPBOX API token only allowing the deployed web app URL...
 
 [deck.gl mapbox token usage guide](https://deck.gl/#/documentation/getting-started/using-with-base-map?section=using-deck-gl-with-mapbox-gl-js)
+
+A React version: However, we did not develop the app with REACT or used any frame ... We may consider migrate to REACT framework later once we come to the phase that it is a must. 
 
 [env plugin setup guide](https://webpack.js.org/plugins/environment-plugin/)
 

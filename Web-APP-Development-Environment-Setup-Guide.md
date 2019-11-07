@@ -34,5 +34,5 @@ To deploy the web to firebase,
 
 Note that if the `firebase.json` is not in the folder, you will need to `$ firebase init` to initialize the project, and follow the guides showing above to finish the steps. 
 
-:bangbang: `$ firebase deploy` ** can only be used when the commit is viewed and checked by all the group members to avoid unexpected charges from hosting and unfixed bugs that may cause problems ** 
+:bangbang: `$ firebase deploy` **can only be used when the commit is viewed and checked by all the group members to avoid unexpected charges from hosting and unfixed bugs that may cause problems**
 

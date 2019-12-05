@@ -171,3 +171,246 @@ This line caused error, after dropping the `https:` it worked. 👍
 
 [some stack overflow solutions](https://stackoverflow.com/questions/41214447/firebase-user-uploads-and-profile-pictures)
 
+### :arrow_right: Deckgl class layers controller 
+
+HTML Side Nav
+```
+    <div id="mySidenav" class="sidenav">
+        <label class ="title">Control Panel</label>
+        <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+
+
+        <a href="#" onclick="push_user_location()">show my location</a>
+        <a href="#" onclick="push_uber_data()">show traffic layer</a>
+    </div>
+```
+CSS Side Nav
+
+```
+.sidenav {
+  height: 40%;
+  width: 0;
+  position: fixed;
+  z-index: 1;
+  top: 80;
+  left: 0;
+  background-color: black;
+  overflow-x: hidden;
+  transition: 0.1s;
+  padding-top: 60px;
+  opacity: 0.8;
+}
+
+.sidenav a {
+  padding: 8px 8px 8px 32px;
+  text-decoration: none;
+  font-size: 20px;
+  color: #818181;
+  display: block;
+  transition: 0.1s;
+}
+
+.sidenav a:hover {
+  color: #f1f1f1;
+}
+
+.sidenav .closebtn {
+  position: absolute;
+  top: 0;
+  right: 10px;
+  font-size: 36px;
+  margin-left: 50px;
+}
+
+.sidenav .title {
+  position: absolute;
+  top: 12;
+  left: 10px;
+  font-size: 24px;
+  margin-right: 10px;
+  color:white;
+}
+@media screen and (max-height: 450px) {
+  .sidenav {padding-top: 15px;}
+  .sidenav a {font-size: 18px;}
+}
+```
+
+Deckgl Class
+
+```
+const INITIAL_VIEW_STATE = {
+    latitude: 37.7549,
+    longitude: -122.4194,
+    zoom: 12,
+    bearing: 0,
+    pitch: 30,
+};
+const mapboxgl_accessToken = '<mapbox key token>';
+
+//default layer
+const mylayers = [
+  new deck.GeoJsonLayer({
+    id: 'Neighborhoods',
+    data: Neighborhoods,
+    // Styles
+    filled: true,
+    pointRadiusMinPixels: 2,
+    opacity: 1,
+    pointRadiusScale: 200,
+    getLineWidth: 20,
+    getLineColor: [128,128,128,200],
+    getElevation: 30,
+    getRadius: f => (11 - f.properties.scalerank),
+    getFillColor: [169, 169, 169, 180],
+    // Interactive props
+
+    //This is the props when you click on a region
+    pickable: true,
+    autoHighlight: true,
+    onClick: info => info.object && alert(`${info.object.properties.name} (${info.object.properties.city})`)
+  }),
+];
+
+```
+
+
+Default deckgl layers construct:
+```
+const deckgl = new deck.DeckGL({
+  container: 'container',
+  map:mapboxgl,
+  // // Set your Mapbox access token here
+  // //Extremely Important, Create your Mapbox account, and use the API KEY generated. Fees will occur if exceeding the free tier limits
+  // //////////////////////////////////////////
+  mapboxApiAccessToken: mapboxgl_accessToken,
+  // //////////////////////////////////////////
+
+  // //I have set the layer correctly with the geo info for SF, so in testing, no need to use MAPBOX to show the underlying map
+//   latitude: 37.7749,
+//   longitude: -122.4194,
+//   zoom: 11,
+//   bearing: 0,
+//   pitch: 30,
+  initialViewState: INITIAL_VIEW_STATE,
+  layers: mylayers,
+});
+```
+
+
+Function that I used to push new layers
+
+```
+var layer_add_1 = [];
+var layer_add_2 = [];
+function push_user_location(){
+  const user_location_layers = [];
+  var user = firebase.auth().currentUser;
+  var useruid = user.uid;
+  var docRef = db.collection("users").doc(useruid);
+  docRef.get().then(function(doc) {
+    if (doc.exists) {
+        // document.getElementById("match-button").removeAttribute('hidden');
+        console.log('pushing user location')
+        var data = doc.data();
+
+        var coords = [data["coordinates"]["longtitude"],data["coordinates"]["latitude"]];
+        user_location_layers.push(      
+          new deck.ScatterplotLayer({
+          data: [
+            {position: coords, color: [250, 0, 0], radius: 150}
+          ],
+          getPosition: d => d.position,
+          getRadius: d => d.radius,
+          getFillColor: d => d.color,
+          
+          opacity: 0.3
+        }),
+      
+        new deck.IconLayer({
+          id: 'icon-layer',
+          // data: icons,
+          data: [
+            {position: coords,color: [250, 0, 0]}
+          ],
+          pickable: true,
+        // iconAtlas and iconMapping are required
+        // getIcon: return a string
+          iconAtlas: 'images/icon-atlas.png',
+          iconMapping: ICON_MAPPING,
+          getIcon: d => 'marker',
+      
+          sizeScale: 15,
+          getPosition: d => d.position,
+          getSize: d => 5,
+          getColor: d => d.color,
+          // onHover: ({object, x, y}) => {
+          // const tooltip = `${object.name}\n${object.address}`;
+      
+          
+        }),
+
+        )
+        var new_layer = user_location_layers.concat(mylayers);
+        layer_add_1 = user_location_layers;
+        console.log(layer_add_1)
+        deckgl.setProps({layers: new_layer});
+        return true;
+    } else {
+        // doc.data() will be undefined in this case
+        console.log("No such document!");
+    }
+}).catch(function(error) {
+    console.log("Error getting document:", error);
+});
+
+  // console.log(useruid)
+  
+  // console.log(user_location_layers)
+  
+};
+```
+
+
+```
+
+const uber_data = 'https://raw.githubusercontent.com/MUYANGGUO/6242/master/Uber-DataClean/Uber_Speed_Data/uber_traffic_data.json'
+
+function push_uber_data(){
+
+const uber_layer = [];
+
+uber_layer.push(
+  new deck.LineLayer({
+    id: 'line-layer',
+    data: uber_data,
+    pickable: true,
+    getWidth: 2,
+    getSourcePosition: d => d.start,
+    getTargetPosition: d => d.end,
+    getColor:function(d){
+      if(d.speed>45)
+      return [255,0,0];     
+      else if(d.speed>35)  
+      return [255,64,0];
+      else if(d.speed>30)  
+      return[255,128,0]  
+      else if(d.speed>25)  
+      return[255,145,0]  
+      else if(d.speed>20)  
+      return[255,191,0]  
+      else if(d.speed>15)  
+      return[255,255,0]
+      else 
+      return[0,255,255]}  
+       }   
+))
+
+var new_layer = uber_layer.concat(mylayers).concat(layer_add_1);
+
+deckgl.setProps({layers: new_layer});
+};
+
+
+
+```

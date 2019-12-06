@@ -1,4 +1,4 @@
-**Please use the following style and formats to update the useful notes in order to document the learnings and matters needs extra attentions and share them among the team.**
+**Use the following style and formats to update the useful notes in order to document the learnings and matters needs extra attentions and share them among the team.**
 
 Contain the following emoji to in the title line for each note when editing this page.
 

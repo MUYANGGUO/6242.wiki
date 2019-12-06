@@ -1,14 +1,14 @@
-This page is created for documenting the useful links/notes/learnings during the development phase. 
 
+## :arrow_right: Account authorization
 
-> Note: To access this, you need an administrator role/ modifier role to the project, please contact MUYANG GUO,
+> ❗️ Note : To perform the followings, you need an administrator role/ modifier role to the project, please contact MUYANG GUO,
 (muyangguo@gmail.com), provide your email address, to ask for access.
 
-## Initialize a firebase project
+## :arrow_right: Initialize a firebase project
 
 [Set Up Guide](https://firebase.google.com/docs/web/setup)
 
-## Install firebase CLI
+## :arrow_right: Install firebase CLI
 
 I recommend use `npm` to install the firebase CLI, it is very easy with one single line. 
 
@@ -39,4 +39,7 @@ To deploy the web to firebase,
 Note that if the `firebase.json` is not in the folder, you will need to `$ firebase init` to initialize the project, and follow the guides showing above to finish the steps. 
 
 :bangbang: `$ firebase deploy` **can only be used when the commit is viewed and checked by all the group members to avoid unexpected charges from hosting and unfixed bugs that may cause problems**
+
+## :arrow_right: Currently Hosted Website:
+["Hood---Mate V1"](https://project-54404.firebaseapp.com/)
 

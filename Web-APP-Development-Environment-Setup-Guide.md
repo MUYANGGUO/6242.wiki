@@ -1,5 +1,9 @@
 This page is created for documenting the useful links/notes/learnings during the development phase. 
 
+
+> Note: To access this, you need an administrator role/ modifier role to the project, please contact MUYANG GUO,
+(muyangguo@gmail.com), provide your email address, to ask for access.
+
 ## Initialize a firebase project
 
 [Set Up Guide](https://firebase.google.com/docs/web/setup)
